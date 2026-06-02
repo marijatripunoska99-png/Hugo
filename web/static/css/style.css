@@ -1,0 +1,25 @@
+:root {
+    --primary: #00d4ff;
+    --secondary: #ff006e;
+    --bg: #0a0e27;
+    --text: #e0e6ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg) 0%, #1a1f3a 100%);
+    color: var(--text);
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}

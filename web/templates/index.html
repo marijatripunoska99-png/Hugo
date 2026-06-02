@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS - AI Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e6ff;
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #00d4ff;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0,212,255,0.5);
+            margin-bottom: 10px;
+        }
+        .chat-box {
+            background: rgba(20,25,50,0.8);
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(0,212,255,0.3);
+        }
+        .messages {
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 5px;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .message.user {
+            background: rgba(255,0,110,0.1);
+            border-left: 3px solid #ff006e;
+        }
+        .message.jarvis {
+            background: rgba(0,212,255,0.1);
+            border-left: 3px solid #00d4ff;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #00d4ff;
+            color: #e0e6ff;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+        button {
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #00d4ff, #ff006e);
+            color: #0a0e27;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,212,255,0.4);
+        }
+        .task-type {
+            color: #00ff00;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 JARVIS</h1>
+            <p>Your Personal AI Assistant</p>
+        </header>
+        
+        <div class="chat-box">
+            <div id="messages" class="messages"></div>
+            <div class="input-area">
+                <input type="text" id="taskInput" placeholder="What can I help you with?" />
+                <button onclick="sendTask()">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function sendTask() {
+            const input = document.getElementById('taskInput');
+            const task = input.value.trim();
+            
+            if (!task) return;
+            
+            addMessage('user', task);
+            input.value = '';
+            
+            fetch('/api/task', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ task: task })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    const msg = `🔍 Type: ${data.type} (${(data.confidence*100).toFixed(0)}%)\n${data.result}`;
+                    addMessage('jarvis', msg);
+                } else {
+                    addMessage('jarvis', '❌ Error: ' + data.error);
+                }
+            })
+            .catch(e => addMessage('jarvis', '❌ Connection error'));
+        }
+        
+        function addMessage(sender, text) {
+            const div = document.createElement('div');
+            div.className = 'message ' + sender;
+            div.innerHTML = text.replace(/\n/g, '<br>');
+            document.getElementById('messages').appendChild(div);
+            document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+        }
+        
+        document.getElementById('taskInput').addEventListener('keypress', e => {
+            if (e.key === 'Enter') sendTask();
+        });
+    </script>
+</body>
+</html>

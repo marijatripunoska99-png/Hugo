@@ -1,6 +1,6 @@
 #!/bin/bash
 echo "═══════════════════════════════════════════════════════════"
-echo "🤖 HUGO - Multi-AI Agent System Setup"
+echo "🤖 JARVIS - Complete AI Assistant Setup"
 echo "═══════════════════════════════════════════════════════════"
 echo ""
 
@@ -9,10 +9,10 @@ if ! command -v python3 &> /dev/null; then
     exit 1
 fi
 
-PYTHON_VERSION=$(python3 --version 2>&1 | awk '{print $2}')
-echo "✅ Python $PYTHON_VERSION found"
+echo "✅ Python found"
 echo ""
 echo "🔧 Creating virtual environment..."
+
 if [ -d "venv" ]; then
     echo "✅ Virtual environment exists"
 else
@@ -30,19 +30,19 @@ pip install --upgrade pip > /dev/null 2>&1
 pip install -r requirements.txt
 
 if [ $? -eq 0 ]; then
-    echo "✅ Packages installed successfully"
+    echo "✅ Packages installed"
 else
     echo "❌ Installation failed"
     exit 1
 fi
 
 echo ""
-echo "📁 Creating project structure..."
-mkdir -p agents utils docs examples data logs config models
+echo "📁 Creating structure..."
+mkdir -p core web agents skills data logs config models
 echo "✅ Directories created"
 
 echo ""
-echo "⚙️  Setting up configuration..."
+echo "⚙️  Configuration..."
 if [ -f ".env" ]; then
     echo "✅ .env exists"
 else
@@ -57,10 +57,12 @@ echo "════════════════════════�
 echo "✨ Setup Complete!"
 echo "═══════════════════════════════════════════════════════════"
 echo ""
-echo "🚀 Start HUGO:"
-echo "   python main.py          # Web interface"
-echo "   python main.py cli      # CLI mode"
-echo "   python main.py voice    # Voice mode"
+echo "🚀 Start JARVIS:"
+echo "   python jarvis.py          # Web interface"
+echo "   python jarvis.py cli      # CLI mode"
+echo "   python jarvis.py --upgrade # Upgrade skills"
 echo ""
 echo "🌐 Open: http://localhost:5000"
+echo ""
+echo "⚙️  Edit .env to add your API keys"
 echo ""

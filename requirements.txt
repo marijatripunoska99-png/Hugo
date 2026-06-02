@@ -17,3 +17,7 @@ PyGithub==2.1.1
 pydub==0.25.1
 numpy==1.26.2
 pandas==2.1.3
+redis==5.0.1
+aiohttp==3.9.1
+coinmarketcap==0.1.0
+tweepy==4.14.0
